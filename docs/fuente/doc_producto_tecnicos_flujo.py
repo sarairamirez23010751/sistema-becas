@@ -70,7 +70,7 @@ def requisitos_tecnicos():
 {tabla(["Capa", "Responsabilidad", "Tecnología"], [
     ("Presentación", "Pantallas, formularios, validación inmediata, navegación por rol.", "React 19 + Vite 8"),
     ("Aplicación", "Endpoints REST, seguridad, validación (Bean Validation), reglas de negocio, transacciones.", "Java 21 + Spring Boot 4.2"),
-    ("Persistencia", "Tablas, relaciones y restricciones de integridad; migraciones versionadas.", "PostgreSQL 17 + Flyway"),
+    ("Persistencia", "Tablas, relaciones y restricciones de integridad; migraciones versionadas.", "PostgreSQL (17 en local, 18 en Neon) + Flyway"),
 ], ["18%", "55%", "27%"])}
 <p>En el backend, cada módulo se organiza en paquetes por responsabilidad: <code>controller</code> (endpoints), <code>service</code> (reglas de negocio), <code>repository</code> (acceso a datos con Spring Data JPA), <code>model</code> (entidades JPA), <code>dto</code> (datos de entrada y salida), <code>config</code> (seguridad, CORS, datos iniciales) y <code>exception</code> (manejo centralizado de errores).</p>
 
@@ -101,7 +101,7 @@ def requisitos_tecnicos():
 ], ["35%", "17%", "48%"])}
 
 <h2>Gestor de base de datos</h2>
-<p><strong>PostgreSQL 17</strong> (controlador JDBC 42.7.14). La base se llama <code>sistema_becas</code>. El esquema no lo genera Hibernate: lo crea Flyway con el script <code>V1__esquema_inicial.sql</code> y Hibernate solo lo valida al arrancar (<code>ddl-auto=validate</code>), lo que garantiza que el código y la base coincidan. Para administrarla se usa <strong>pgAdmin 4</strong>.</p>
+<p><strong>PostgreSQL</strong> (controlador JDBC 42.7.14): versión 18 en Neon para producción (base <code>neondb</code>) y versión 17 en local (base <code>sistema_becas</code>); el sistema funciona igual con ambas. El esquema no lo genera Hibernate: lo crea Flyway con el script <code>V1__esquema_inicial.sql</code> y Hibernate solo lo valida al arrancar (<code>ddl-auto=validate</code>), lo que garantiza que el código y la base coincidan. Para administrarla se usa <strong>pgAdmin 4</strong>.</p>
 
 <h2>Bibliotecas y dependencias principales</h2>
 <h3>Backend (pom.xml)</h3>

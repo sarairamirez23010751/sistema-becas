@@ -209,7 +209,7 @@ def esquema_fondo():
     ]
     c = f"""
 <h2>Descripción general</h2>
-<p>La información se guarda en <strong>PostgreSQL 17</strong>, en la base <code>sistema_becas</code>, con seis tablas. El esquema se crea con la migración de Flyway <code>backend/src/main/resources/db/migration/V1__esquema_inicial.sql</code> (anexo) y al arrancar Hibernate verifica que las entidades JPA coincidan con él (<code>spring.jpa.hibernate.ddl-auto=validate</code>). Las tablas de este documento se generaron leyendo ese mismo script, por lo que corresponden a la versión final.</p>
+<p>La información se guarda en PostgreSQL con seis tablas: en producción, <strong>PostgreSQL 18 en Neon</strong> (base <code>neondb</code>); en el entorno local, <strong>PostgreSQL 17</strong> en Docker o pgAdmin (base <code>sistema_becas</code>). El esquema es idéntico en ambos. El esquema se crea con la migración de Flyway <code>backend/src/main/resources/db/migration/V1__esquema_inicial.sql</code> (anexo) y al arrancar Hibernate verifica que las entidades JPA coincidan con él (<code>spring.jpa.hibernate.ddl-auto=validate</code>). Las tablas de este documento se generaron leyendo ese mismo script, por lo que corresponden a la versión final.</p>
 <p>Convenciones: nombres en minúsculas con guion bajo; llaves primarias <code>id_&lt;entidad&gt;</code> de tipo <code>BIGINT GENERATED ALWAYS AS IDENTITY</code>; los estados y tipos se guardan como texto (<code>VARCHAR</code>) limitado con <code>CHECK</code>, que en Java se mapean a <code>enum</code> con <code>@Enumerated(EnumType.STRING)</code>.</p>
 
 <h2>Diagrama entidad-relación</h2>
