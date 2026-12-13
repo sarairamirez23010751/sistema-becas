@@ -311,7 +311,7 @@ def arq_nube():
     zona(560, 60, 280, 420, "Render (Web Service, Docker)", VERDE)
     comp(585, 190, 230, 160, "Spring Boot (1 instancia)", ["imagen del Dockerfile", "Java 21 · Tomcat :$PORT", "variables de entorno:", "DB_URL, JWT_SECRETO,", "CORS_ORIGENES …"], "#fff", VERDE)
     zona(890, 60, 270, 420, "Neon (PostgreSQL serverless)", NARANJA)
-    comp(915, 190, 220, 160, "PostgreSQL 17", ["BD sistema_becas", "puerto 5432", "SSL obligatorio", "(sslmode=require)", "esquema vía Flyway"], "#fdebd9", NARANJA)
+    comp(915, 190, 220, 160, "PostgreSQL 18", ["BD neondb (rama production)", "puerto 5432", "SSL obligatorio", "(sslmode=require)", "esquema vía Flyway"], "#fdebd9", NARANJA)
     c.linea(200, 255, 271, 255, TEXTO, 1.8)
     c.etiqueta(236, 247, "HTTPS 443", 11)
     c.texto(236, 280, "descarga", 10.5, "#4f5d5a")

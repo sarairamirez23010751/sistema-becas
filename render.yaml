@@ -9,7 +9,7 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/salud
     envVars:
-      - key: DB_URL            # jdbc:postgresql://<host-de-neon>/sistema_becas?sslmode=require
+      - key: DB_URL            # jdbc:postgresql://<host-de-neon>/neondb?sslmode=require
         sync: false
       - key: DB_USUARIO
         sync: false

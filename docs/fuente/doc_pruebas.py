@@ -94,7 +94,7 @@ def arquitectura():
 {tabla(["Componente", "Servicio de nube", "Protocolo y puerto", "Configuración"], [
     ("<strong>Frontend React</strong>", "Vercel (sitio estático en CDN)", "HTTPS 443", f"Compilado con Vite; <code>VITE_API_URL</code> apunta al backend; <code>vercel.json</code> redirige las rutas a <code>index.html</code>. URL: {_url(URL_FRONTEND)}"),
     ("<strong>Backend Spring Boot</strong> (1 instancia)", "Render, Web Service con Docker", "HTTPS 443 (Render reenvía a <code>$PORT</code>)", f"Se construye con <code>backend/Dockerfile</code> según <code>render.yaml</code>. Variables: <code>DB_URL</code>, <code>DB_USUARIO</code>, <code>DB_CONTRASENA</code>, <code>JWT_SECRETO</code>, <code>CORS_ORIGENES</code>, <code>ADMIN_CORREO</code>, <code>ADMIN_CONTRASENA</code>. URL: {_url(URL_BACKEND)}"),
-    ("<strong>PostgreSQL</strong>", "Neon (PostgreSQL administrado)", "TCP 5432 con TLS (<code>sslmode=require</code>)", f"Base <code>sistema_becas</code>; Flyway crea el esquema en el primer arranque del backend. Región: {e(REGION_NEON) if REGION_NEON else '<em>pendiente</em>'}"),
+    ("<strong>PostgreSQL</strong>", "Neon (PostgreSQL administrado)", "TCP 5432 con TLS (<code>sslmode=require</code>)", f"PostgreSQL 18.7, base <code>neondb</code> (rama <code>production</code>); Flyway creó las 6 tablas en el primer arranque del backend. Región: {e(REGION_NEON) if REGION_NEON else '<em>pendiente</em>'}"),
 ], ["20%", "20%", "20%", "40%"])}
 <h3>Comunicación entre componentes</h3>
 <ol>
@@ -113,14 +113,14 @@ def arquitectura():
     ("Frontend", "Servido por Nginx en el puerto 80", "Vercel (CDN, HTTPS)"),
     ("Backend", "Dos instancias detrás de Nginx", "Una instancia en Render"),
     ("Balanceo", "Nginx, round robin con conmutación por error", "No se usa (una instancia); Render pone su propio proxy HTTPS delante"),
-    ("Base de datos", "Contenedor PostgreSQL 17 con volumen local", "Neon, PostgreSQL administrado con TLS"),
+    ("Base de datos", "Contenedor PostgreSQL 17 con volumen local", "Neon, PostgreSQL 18 administrado, con TLS"),
     ("Protocolo", "HTTP (red local)", "HTTPS"),
     ("Propósito", "Pruebas de rendimiento y balanceo", "Uso real y demostración"),
 ], ["20%", "40%", "40%"])}
 <h3>Evidencia del despliegue</h3>
 {_evid("evidencias/nube/01-vercel-frontend.png", "Frontend publicado en Vercel")}
 {_evid("evidencias/nube/02-render-backend.png", "Servicio del backend en línea en Render")}
-{_evid("evidencias/nube/03-neon-tablas.png", "Tablas creadas por Flyway en Neon")}
+{_evid("evidencias/nube/03-neon-tablas.png", "Tablas creadas por Flyway en Neon; la tabla beneficiarios ya tiene los registros que creó el backend desde Render")}
 <p class="chico">Las ligas y el resto de las evidencias del despliegue están en el entregable 12.</p>
 """
     return documento("Diagramas de arquitectura local y en la nube", 9, c)
@@ -405,18 +405,19 @@ def despliegue():
 
 <h2>Evidencias del despliegue</h2>
 <h3>1. Base de datos en Neon</h3>
-{_evid("evidencias/nube/03-neon-tablas.png", "Proyecto de Neon con las tablas creadas por Flyway (usuarios, estudiantes, convocatorias, solicitudes, beneficiarios, mensajes_contacto, flyway_schema_history)")}
+{_evid("evidencias/nube/03-neon-tablas.png", "Neon: las 6 tablas creadas por Flyway más flyway_schema_history; la tabla beneficiarios muestra 16 registros escritos por el backend desplegado en Render")}
 <h3>2. Backend en Render</h3>
 {_evid("evidencias/nube/02-render-backend.png", "Servicio web en Render con estado «Live» (en línea)")}
-{_evid("evidencias/nube/04-render-logs.png", "Registro del arranque en Render: Flyway aplicó la migración y Spring Boot inició")}
+{_evid("evidencias/nube/04-render-logs.png", "Registro del arranque en Render: conexión a Neon (PostgreSQL 18.7), Spring Boot iniciado en el puerto 10000, servicio en línea, administrador y datos de demostración creados")}
 {_evid("evidencias/nube/05-render-variables.png", "Variables de entorno configuradas en Render (valores ocultos)")}
 {_evid("evidencias/nube/06-api-salud.png", "Respuesta de /api/salud en la URL pública")}
 <h3>3. Frontend en Vercel</h3>
-{_evid("evidencias/nube/01-vercel-frontend.png", "Proyecto en Vercel con el despliegue en estado «Ready»")}
-{_evid("evidencias/nube/07-app-login.png", "Inicio de sesión en la aplicación publicada")}
+{_evid("evidencias/nube/01-vercel-frontend.png", "Proyecto en Vercel: despliegue de producción en estado «Ready», con la vista previa de la pantalla de inicio de sesión")}
+{_evid("evidencias/nube/07-app-login.png", "Panel del administrador en la aplicación publicada en Vercel: los indicadores se leen de Neon a través de la API en Render")}
 <h3>4. Comunicación entre los componentes</h3>
-{_evid("evidencias/nube/08-app-operacion.png", "Operación que modifica PostgreSQL desde la aplicación publicada (por ejemplo, crear una convocatoria o enviar una solicitud)")}
-{_evid("evidencias/nube/09-neon-consulta.png", "La misma información consultada en Neon (SQL Editor), lo que demuestra la persistencia")}
+{_evid("evidencias/nube/08a-app-revisar-solicitud.png", "El administrador revisa la solicitud #34 en la aplicación publicada")}
+{_evid("evidencias/nube/08-app-operacion.png", "La solicitud #34 se aprueba y el estudiante pasa a ser beneficiario")}
+{_evid("evidencias/nube/09-neon-consulta.png", "En el SQL Editor de Neon, la solicitud #34 aparece APROBADA con la hora exacta de la operación: frontend (Vercel) → backend (Render) → PostgreSQL (Neon)")}
 
 <h2>Lista de verificación para la demostración</h2>
 {tabla(["Punto de la demostración", "Cómo se muestra"], [

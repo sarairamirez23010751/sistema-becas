@@ -148,7 +148,7 @@ ENDPOINTS = [
 ]
 
 # ---------------------------------------------------------------- Despliegue (los llena Sarai al desplegar; None = pendiente)
-URL_FRONTEND = None   # p. ej. "https://sistema-becas.vercel.app"
-URL_BACKEND = None    # p. ej. "https://sistema-becas-api.onrender.com"
-URL_REPO = None       # p. ej. "https://github.com/<usuario>/sistema-becas"
-REGION_NEON = None    # p. ej. "AWS us-east-1"
+URL_FRONTEND = "https://sistema-becas-vercel.vercel.app"
+URL_BACKEND = "https://sistema-becas-api-7cb2.onrender.com"
+URL_REPO = "https://github.com/sarairamirez23010751/sistema-becas"
+REGION_NEON = "AWS US East 2 (Ohio)"

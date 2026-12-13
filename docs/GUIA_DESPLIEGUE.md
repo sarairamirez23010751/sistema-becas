@@ -21,13 +21,13 @@ Verifica en GitHub que **no** aparezca el archivo `.env`.
 ## 1. PostgreSQL en Neon
 
 1. Entra a https://neon.tech e inicia sesión con GitHub.
-2. **New Project** → nombre `sistema-becas`, versión de PostgreSQL 17, región más cercana (por ejemplo *AWS US East (Ohio)*).
-3. En **Databases** crea la base `sistema_becas` (o usa `neondb` y ajusta la URL).
+2. **New Project** → nombre `sistema-becas`, la versión de PostgreSQL que ofrezca (se usó la 18) y la región *AWS US East 2 (Ohio)*.
+3. Se usa la base que crea Neon, `neondb`, en la rama `production` (la rama no va en la URL).
 4. En **Connection Details** desactiva *Connection pooling* (Flyway necesita la conexión directa) y copia los datos:
    - host: `ep-xxxx-xxxx.us-east-2.aws.neon.tech`
    - usuario y contraseña
 5. Arma la URL JDBC (no lleva usuario ni contraseña):
-   `jdbc:postgresql://ep-xxxx-xxxx.us-east-2.aws.neon.tech/sistema_becas?sslmode=require`
+   `jdbc:postgresql://ep-xxxx-xxxx.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require`
 6. 📸 **Evidencia:** captura del proyecto en Neon (sin mostrar la contraseña).
 
 ## 2. Backend en Render
@@ -45,7 +45,7 @@ Verifica en GitHub que **no** aparezca el archivo `.env`.
    | `CORS_ORIGENES` | por ahora `http://localhost:5173` (se cambia en el paso 4) |
    | `ADMIN_CORREO` / `ADMIN_CONTRASENA` | las del administrador (contraseña de 8+ con letras y números) |
    | `DATOS_DEMO` | `true` |
-   | `DEMO_CONTRASENA` | contraseña de los estudiantes de prueba |
+   | `DEMO_CONTRASENA` | contraseña de los estudiantes de prueba (**mínimo 8 caracteres**; si es más corta, el backend no crea los datos de demostración) |
    | `INSTANCIA` | `render-1` |
 
 4. **Create / Deploy**. El primer despliegue tarda de 5 a 10 minutos (compila con Maven dentro de Docker).
