@@ -1,0 +1,140 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/prueba-api.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 20 max VUs, 1m0s max duration (incl. graceful stop):
+              * carga: 20 looping VUs for 30s (gracefulStop: 30s)
+
+
+running (0m01.0s), 20/20 VUs, 60 complete and 0 interrupted iterations
+carga   [   2% ] 20 VUs  00.7s/30s
+
+running (0m02.0s), 20/20 VUs, 160 complete and 0 interrupted iterations
+carga   [   6% ] 20 VUs  01.7s/30s
+
+running (0m03.0s), 20/20 VUs, 258 complete and 0 interrupted iterations
+carga   [   9% ] 20 VUs  02.7s/30s
+
+running (0m04.0s), 20/20 VUs, 351 complete and 0 interrupted iterations
+carga   [  12% ] 20 VUs  03.7s/30s
+
+running (0m05.0s), 20/20 VUs, 450 complete and 0 interrupted iterations
+carga   [  16% ] 20 VUs  04.7s/30s
+
+running (0m06.0s), 20/20 VUs, 550 complete and 0 interrupted iterations
+carga   [  19% ] 20 VUs  05.7s/30s
+
+running (0m07.0s), 20/20 VUs, 650 complete and 0 interrupted iterations
+carga   [  22% ] 20 VUs  06.7s/30s
+
+running (0m08.0s), 20/20 VUs, 749 complete and 0 interrupted iterations
+carga   [  26% ] 20 VUs  07.7s/30s
+
+running (0m09.0s), 20/20 VUs, 849 complete and 0 interrupted iterations
+carga   [  29% ] 20 VUs  08.7s/30s
+
+running (0m10.0s), 20/20 VUs, 949 complete and 0 interrupted iterations
+carga   [  32% ] 20 VUs  09.7s/30s
+
+running (0m11.0s), 20/20 VUs, 1049 complete and 0 interrupted iterations
+carga   [  36% ] 20 VUs  10.7s/30s
+
+running (0m12.0s), 20/20 VUs, 1141 complete and 0 interrupted iterations
+carga   [  39% ] 20 VUs  11.7s/30s
+
+running (0m13.0s), 20/20 VUs, 1241 complete and 0 interrupted iterations
+carga   [  42% ] 20 VUs  12.7s/30s
+
+running (0m14.0s), 20/20 VUs, 1341 complete and 0 interrupted iterations
+carga   [  46% ] 20 VUs  13.7s/30s
+
+running (0m15.0s), 20/20 VUs, 1441 complete and 0 interrupted iterations
+carga   [  49% ] 20 VUs  14.7s/30s
+
+running (0m16.0s), 20/20 VUs, 1540 complete and 0 interrupted iterations
+carga   [  52% ] 20 VUs  15.7s/30s
+
+running (0m17.0s), 20/20 VUs, 1640 complete and 0 interrupted iterations
+carga   [  56% ] 20 VUs  16.7s/30s
+
+running (0m18.0s), 20/20 VUs, 1740 complete and 0 interrupted iterations
+carga   [  59% ] 20 VUs  17.7s/30s
+
+running (0m19.0s), 20/20 VUs, 1839 complete and 0 interrupted iterations
+carga   [  62% ] 20 VUs  18.7s/30s
+
+running (0m20.0s), 20/20 VUs, 1939 complete and 0 interrupted iterations
+carga   [  66% ] 20 VUs  19.7s/30s
+
+running (0m21.0s), 20/20 VUs, 2039 complete and 0 interrupted iterations
+carga   [  69% ] 20 VUs  20.7s/30s
+
+running (0m22.0s), 20/20 VUs, 2134 complete and 0 interrupted iterations
+carga   [  72% ] 20 VUs  21.7s/30s
+
+running (0m23.0s), 20/20 VUs, 2229 complete and 0 interrupted iterations
+carga   [  76% ] 20 VUs  22.7s/30s
+
+running (0m24.0s), 20/20 VUs, 2329 complete and 0 interrupted iterations
+carga   [  79% ] 20 VUs  23.7s/30s
+
+running (0m25.0s), 20/20 VUs, 2429 complete and 0 interrupted iterations
+carga   [  82% ] 20 VUs  24.7s/30s
+
+running (0m26.0s), 20/20 VUs, 2529 complete and 0 interrupted iterations
+carga   [  86% ] 20 VUs  25.7s/30s
+
+running (0m27.0s), 20/20 VUs, 2629 complete and 0 interrupted iterations
+carga   [  89% ] 20 VUs  26.7s/30s
+
+running (0m28.0s), 20/20 VUs, 2729 complete and 0 interrupted iterations
+carga   [  92% ] 20 VUs  27.7s/30s
+
+running (0m29.0s), 20/20 VUs, 2829 complete and 0 interrupted iterations
+carga   [  96% ] 20 VUs  28.7s/30s
+
+running (0m30.0s), 20/20 VUs, 2921 complete and 0 interrupted iterations
+carga   [  99% ] 20 VUs  29.7s/30s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2969    97.638509/s
+    checks_succeeded...: 100.00% 2969 out of 2969
+    checks_failed......: 0.00%   0 out of 2969
+
+    ✓ estado 200
+
+    CUSTOM
+    instancia_backend_1............: 2495   82.050549/s
+    instancia_backend_2............: 474    15.58796/s
+
+    HTTP
+    http_req_duration..............: avg=2.1ms    min=275.19µs med=747.19µs max=2s   p(90)=2.33ms   p(95)=2.85ms 
+      { expected_response:true }...: avg=2.1ms    min=275.19µs med=747.19µs max=2s   p(90)=2.33ms   p(95)=2.85ms 
+    http_req_failed................: 0.00%  0 out of 2970
+    http_reqs......................: 2970   97.671395/s
+
+    EXECUTION
+    iteration_duration.............: avg=202.64ms min=200.34ms med=201.52ms max=2.2s p(90)=202.89ms p(95)=203.5ms
+    iterations.....................: 2969   97.638509/s
+    vus............................: 20     min=20        max=20
+    vus_max........................: 20     min=20        max=20
+
+    NETWORK
+    data_received..................: 5.3 MB 173 kB/s
+    data_sent......................: 244 kB 8.0 kB/s
+
+
+
+
+running (0m30.4s), 00/20 VUs, 2969 complete and 0 interrupted iterations
+carga ✓ [ 100% ] 20 VUs  30s

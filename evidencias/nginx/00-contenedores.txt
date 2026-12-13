@@ -1,0 +1,6 @@
+== 0. Estado de los contenedores (2026-12-13 02:07:25)
+NAME              IMAGE                   STATUS                    PORTS
+becas-backend-1   sistema-becas-backend   Up 28 minutes (healthy)   0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
+becas-backend-2   sistema-becas-backend   Up 11 minutes (healthy)   0.0.0.0:8082->8080/tcp, [::]:8082->8080/tcp
+becas-nginx       sistema-becas-nginx     Up 6 seconds              0.0.0.0:80->80/tcp, [::]:80->80/tcp
+becas-postgres    postgres:17-alpine      Up 28 minutes (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp

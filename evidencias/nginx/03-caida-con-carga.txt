@@ -1,0 +1,11 @@
+== 2b. Detener backend-2 a los 10 s de una prueba k6 de 20 usuarios (30 s)
+02:08:01 docker stop becas-backend-2
+    checks_total.......: 2969    97.638509/s
+    checks_succeeded...: 100.00% 2969 out of 2969
+    checks_failed......: 0.00%   0 out of 2969
+    instancia_backend_1............: 2495   82.050549/s
+    instancia_backend_2............: 474    15.58796/s
+    http_req_duration..............: avg=2.1ms    min=275.19µs med=747.19µs max=2s   p(90)=2.33ms   p(95)=2.85ms 
+    http_req_failed................: 0.00%  0 out of 2970
+    http_reqs......................: 2970   97.671395/s
+backend-2 recuperado (02:08:34)

@@ -1,0 +1,10 @@
+.env
+*.log
+node_modules/
+dist/
+target/
+.idea/
+.vscode/
+evidencias/tmp/
+__pycache__/
+docs/fuente/html/

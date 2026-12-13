@@ -1,0 +1,29 @@
+== 2a. Detener backend-2 y seguir enviando solicitudes
+detenido: becas-backend-2
+NAME              STATUS
+becas-backend-1   Up 28 minutes (healthy)
+becas-nginx       Up 7 seconds
+becas-postgres    Up 28 minutes (healthy)
+01  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000725s
+02  HTTP 200  instancia=backend-1  upstream=172.18.0.4:8080,  t=2.002113s
+03  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000717s
+04  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000705s
+05  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000634s
+06  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000733s
+07  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000642s
+08  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000596s
+09  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000628s
+10  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000738s
+11  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000671s
+12  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000547s
+-- Registro de errores de Nginx (intentos contra la instancia caída):
+2026/12/13 02:07:27 [warn] 22#22: *39 upstream server temporarily disabled while connecting to upstream, client: 172.18.0.1, server: _, request: "GET /api/salud HTTP/1.1", upstream: "http://172.18.0.4:8080/api/salud", ho
+2026/12/13 02:07:27 [error] 22#22: *39 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.18.0.1, server: _, request: "GET /api/salud HTTP/1.1", upstream: "http://172.18.0.4:8080/api/
+-- Volver a encender backend-2
+backend-2 sano otra vez (02:07:39)
+01  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000932s
+02  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000770s
+03  HTTP 200  instancia=backend-2  upstream=172.18.0.4:8080  t=0.051067s
+04  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000617s
+05  HTTP 200  instancia=backend-2  upstream=172.18.0.4:8080  t=0.002893s
+06  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000840s

@@ -1,0 +1,29 @@
+$ curl -s http://localhost:8081/api/salud
+{"estado":"OK","instancia":"backend-1","host":"fdad1dcb3f53","fecha":"2026-12-13T01:54:39.778297308"}
+
+$ curl -s -w '\nHTTP %{http_code}  tiempo=%{time_total}s  bytes=%{size_download}\n' http://localhost:8081/api/convocatorias | head -c 300
+[{"idConvocatoria":4,"titulo":"Vales de alimentos para titulación","descripcion":"Vales de alimentos para estudiantes de último semestre durante su residencia profesional.","tipoApoyo":"VALE","fechaInicio":"2026-12-28","fechaFin":"2027-02-11","cupo":20,"promedioMinimo":80.00,"estado":"ABIERTA","ac …
+HTTP 200  tiempo=0.000914s  bytes=1306
+
+$ curl -s -X POST http://localhost:8081/api/auth/login -H 'Content-Type: application/json' -d '{"correo":"admin@becas.local","contrasena":"********"}'
+{"token":"eyJ…(oculto)…","expiraEnSegundos":28800,"usuario":{"idUsuario":1,"nombre":"Coordinación de Becas","correo":"admin@becas.local","rol":"ADMIN","activo":true,"fechaRegistro":"2026-12-13T01:39:02.596141"}}
+HTTP 200  tiempo=0.055792s
+
+$ curl -s -H 'Authorization: Bearer <token>' http://localhost:8081/api/solicitudes | head -c 300
+[{"idSolicitud":34,"idEstudiante":34,"nombreEstudiante":"Andrés Gómez Vázquez","numeroControl":"23010034","promedio":81.34,"idConvocatoria":2,"tituloConvocatoria":"Desayunos escolares 2027","motivo":"Mi familia tiene ingresos limitados y el apoyo me permitiría concentrarme en mis estudios.","ing …
+HTTP 200  tiempo=0.001676s  bytes=21583
+
+$ curl -s -o /dev/null -w 'HTTP %{http_code}\n' http://localhost:8081/api/solicitudes      # sin token
+HTTP 401
+
+# 10 solicitudes seguidas a /api/convocatorias (tiempo de cada una)
+200 0.000777s
+200 0.000657s
+200 0.000602s
+200 0.000682s
+200 0.000693s
+200 0.000662s
+200 0.000661s
+200 0.000707s
+200 0.000602s
+200 0.000654s

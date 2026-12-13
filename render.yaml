@@ -1,0 +1,33 @@
+# Blueprint de Render: backend Spring Boot (una instancia) a partir del Dockerfile.
+# Los valores marcados con sync: false se capturan en el panel de Render (no van en el repositorio).
+services:
+  - type: web
+    name: sistema-becas-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/salud
+    envVars:
+      - key: DB_URL            # jdbc:postgresql://<host-de-neon>/sistema_becas?sslmode=require
+        sync: false
+      - key: DB_USUARIO
+        sync: false
+      - key: DB_CONTRASENA
+        sync: false
+      - key: JWT_SECRETO
+        generateValue: true    # Render genera un valor aleatorio
+      - key: CORS_ORIGENES     # https://<proyecto>.vercel.app
+        sync: false
+      - key: ADMIN_CORREO
+        sync: false
+      - key: ADMIN_CONTRASENA
+        sync: false
+      - key: DATOS_DEMO
+        value: "true"
+      - key: DEMO_CONTRASENA
+        sync: false
+      - key: INSTANCIA
+        value: render-1
+      - key: DB_POOL
+        value: "5"

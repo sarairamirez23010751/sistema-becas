@@ -1,0 +1,33 @@
+== 1. Distribución: 20 solicitudes a http://localhost/api/salud
+01  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.002734s
+02  HTTP 200  instancia=backend-2  upstream=172.18.0.4:8080  t=0.035317s
+03  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000950s
+04  HTTP 200  instancia=backend-2  upstream=172.18.0.4:8080  t=0.002715s
+05  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000957s
+06  HTTP 200  instancia=backend-2  upstream=172.18.0.4:8080  t=0.001186s
+07  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000926s
+08  HTTP 200  instancia=backend-2  upstream=172.18.0.4:8080  t=0.001040s
+09  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000822s
+10  HTTP 200  instancia=backend-2  upstream=172.18.0.4:8080  t=0.001153s
+11  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000924s
+12  HTTP 200  instancia=backend-2  upstream=172.18.0.4:8080  t=0.000905s
+13  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000766s
+14  HTTP 200  instancia=backend-2  upstream=172.18.0.4:8080  t=0.000925s
+15  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000705s
+16  HTTP 200  instancia=backend-2  upstream=172.18.0.4:8080  t=0.000799s
+17  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000641s
+18  HTTP 200  instancia=backend-2  upstream=172.18.0.4:8080  t=0.000882s
+19  HTTP 200  instancia=backend-1  upstream=172.18.0.3:8080  t=0.000800s
+20  HTTP 200  instancia=backend-2  upstream=172.18.0.4:8080  t=0.000834s
+-- Conteo por instancia:
+     10 instancia=backend-1
+     10 instancia=backend-2
+-- Últimas líneas del registro de Nginx:
+172.18.0.1 [13/Dec/2026:02:07:25 -0600] "GET /api/salud HTTP/1.1" 200 upstream=172.18.0.3:8080 instancia=backend-1 t_total=0.001 t_upstream=0.001
+172.18.0.1 [13/Dec/2026:02:07:25 -0600] "GET /api/salud HTTP/1.1" 200 upstream=172.18.0.4:8080 instancia=backend-2 t_total=0.001 t_upstream=0.000
+172.18.0.1 [13/Dec/2026:02:07:25 -0600] "GET /api/salud HTTP/1.1" 200 upstream=172.18.0.3:8080 instancia=backend-1 t_total=0.000 t_upstream=0.001
+172.18.0.1 [13/Dec/2026:02:07:25 -0600] "GET /api/salud HTTP/1.1" 200 upstream=172.18.0.4:8080 instancia=backend-2 t_total=0.001 t_upstream=0.000
+172.18.0.1 [13/Dec/2026:02:07:25 -0600] "GET /api/salud HTTP/1.1" 200 upstream=172.18.0.3:8080 instancia=backend-1 t_total=0.000 t_upstream=0.000
+172.18.0.1 [13/Dec/2026:02:07:25 -0600] "GET /api/salud HTTP/1.1" 200 upstream=172.18.0.4:8080 instancia=backend-2 t_total=0.001 t_upstream=0.001
+172.18.0.1 [13/Dec/2026:02:07:25 -0600] "GET /api/salud HTTP/1.1" 200 upstream=172.18.0.3:8080 instancia=backend-1 t_total=0.001 t_upstream=0.000
+172.18.0.1 [13/Dec/2026:02:07:25 -0600] "GET /api/salud HTTP/1.1" 200 upstream=172.18.0.4:8080 instancia=backend-2 t_total=0.000 t_upstream=0.001
